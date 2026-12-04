@@ -134,17 +134,37 @@ export default function App() {
   async function submit(event) {
     event.preventDefault();
     setLoading(true); setError(''); setResult(null);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
     try {
       const response = await fetch(API_BASE_URL + '/predict', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form)
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+        signal: controller.signal
       });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.detail || ('API error (' + response.status + ')'));
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = typeof body.detail === 'string' ? body.detail : 'The analysis service returned an unexpected response.';
+        throw new Error(detail + ' (HTTP ' + response.status + ')');
+      }
+      if (typeof body.fraud_probability !== 'number' || !body.risk_level || !Array.isArray(body.signals)) {
+        throw new Error('The API response is missing required analysis fields. Please try again.');
+      }
       setResult(body);
       setHistory(items => [{ id: Date.now(), amount: form.amount, risk: body.risk_level, probability: body.fraud_probability, time: new Date().toLocaleTimeString() }, ...items].slice(0, 8));
     } catch (err) {
-      setError(err.message + '. Check the API URL and confirm that the backend is running.');
-    } finally { setLoading(false); }
+      if (err.name === 'AbortError') {
+        setError('Analysis took longer than 30 seconds and was stopped. The free API may be waking up — please try again.');
+      } else if (err instanceof TypeError) {
+        setError('Could not reach the analysis API. Check your connection and try again.');
+      } else {
+        setError(err.message || 'Something went wrong during analysis. Please try again.');
+      }
+    } finally {
+      window.clearTimeout(timeout);
+      setLoading(false);
+    }
   }
 
   const highCount = history.filter(item => item.risk.toLowerCase() === 'high').length;
