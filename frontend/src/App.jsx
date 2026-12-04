@@ -64,6 +64,38 @@ export default function App() {
     if (choice.outcome === 'accepted') setInstallPrompt(null);
   }
 
+  // Verify the deployed API so the dashboard never stays stuck on CHECKING.
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+
+    async function checkApiHealth() {
+      try {
+        const response = await fetch(API_BASE_URL + '/health', {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('Health check failed (' + response.status + ')');
+        const body = await response.json();
+        if (body.status !== 'ok') throw new Error('API did not report a healthy status');
+        if (active) setApiStatus('online');
+      } catch {
+        if (active) setApiStatus('offline');
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    checkApiHealth();
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearTimeout(timeout);
+    };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem('fraudshield-history', JSON.stringify(history));
@@ -202,7 +234,7 @@ export default function App() {
         <label>Transactions in last 24 hours<input type="number" min="0" value={form.transactions_last_24h} onChange={e=>update('transactions_last_24h', Number(e.target.value))}/></label>
         <label className="wide">Merchant risk score <strong>{Number(form.merchant_risk).toFixed(2)}</strong><input type="range" min="0" max="1" step="0.05" value={form.merchant_risk} onChange={e=>update('merchant_risk', Number(e.target.value))}/></label>
         <label className="toggle"><input type="checkbox" checked={form.is_international} onChange={e=>update('is_international', e.target.checked)}/> International transaction</label>
-        <div className="form-actions"><button disabled={loading || apiStatus === 'offline'} className={loading ? 'analyzing' : ''}>{loading && <span className="spinner" aria-hidden="true"/>}{loading ? 'Analysing transaction…' : <>Run fraud analysis</>}</button><button type="button" className="reset-form" onClick={resetForm} disabled={loading}>Reset inputs</button></div>
+        <div className="form-actions"><button disabled={loading} className={loading ? 'analyzing' : ''}>{loading && <span className="spinner" aria-hidden="true"/>}{loading ? 'Analysing transaction…' : <>Run fraud analysis</>}</button><button type="button" className="reset-form" onClick={resetForm} disabled={loading}>Reset inputs</button></div>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
     </section>
