@@ -241,9 +241,15 @@ export default function App() {
     {result && <section className="result panel result-enter" aria-live="polite">
       <div className="panel-heading"><div><p className="eyebrow">MODEL OUTPUT</p><h3>Risk assessment</h3></div><span className={'risk ' + result.risk_level.toLowerCase()}>{result.risk_level} RISK</span></div>
       <div className="score">{displayScore.toFixed(1)}<small>%</small></div>
-      <div className="meter"><span className={result.risk_level.toLowerCase()} style={{width: displayScore + '%'}}/></div>
+      <div className="meter" role="progressbar" aria-label="Estimated fraud probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Number(displayScore.toFixed(1))}><span className={result.risk_level.toLowerCase()} style={{width: displayScore + '%'}}/></div>
+      <div className="risk-scale" aria-label="Risk score thresholds"><span>LOW <b>0–34%</b></span><span>MEDIUM <b>35–69%</b></span><span>HIGH <b>70–100%</b></span></div>
       <p className="muted">Estimated fraud probability · synthetic demo model</p>
-      <h4>Recommended next step</h4><p>{result.recommended_action}</p><h4>Signals detected</h4>
+      <div className={'risk-guidance guidance-' + result.risk_level.toLowerCase()}>
+        <p className="eyebrow">WHAT THIS RESULT MEANS</p>
+        <strong>{result.risk_level === 'HIGH' ? 'Elevated risk indicators' : result.risk_level === 'MEDIUM' ? 'Some indicators need a closer look' : 'Fewer warning indicators in this example'}</strong>
+        <p>{result.risk_level === 'HIGH' ? 'The demo model assigned a high score to this transaction. Treat it as a prompt for careful manual review, not proof of fraud.' : result.risk_level === 'MEDIUM' ? 'The demo model found a moderate level of risk. Verify the transaction details before deciding what to do.' : 'The demo model assigned a lower score. A low score does not guarantee that a transaction is safe.'}</p>
+      </div>
+      <h4>Recommended next step</h4><p>{result.recommended_action}</p><h4>Input indicators</h4>
       <ul>{result.signals.map((signal,index)=><li className="signal-enter" style={{animationDelay: (index*90) + 'ms'}} key={signal}>{signal}</li>)}</ul>
     </section>}
 
