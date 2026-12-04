@@ -82,3 +82,22 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
   .intro-actions{flex-direction:column;align-items:stretch}
   .sample-button{flex-basis:100%}
 }
+
+
+/* Result interpretation: make score thresholds and next steps easy to scan. */
+.risk-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.risk-scale span{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #293b45;border-radius:9px;background:#0e1820;color:#91a3ad;font:10px 'DM Mono',monospace;letter-spacing:.5px}
+.risk-scale b{color:#dce7ec;font-size:12px;letter-spacing:0}
+.risk-guidance{margin:18px 0 22px;padding:17px 18px;border:1px solid #344956;border-left:3px solid #b9f36b;border-radius:10px;background:#101c23}
+.risk-guidance .eyebrow{margin-bottom:8px}
+.risk-guidance strong{display:block;color:#e8f0f3;font-size:15px}
+.risk-guidance p:last-child{margin:8px 0 0;color:#9eafb8;font-size:13px;line-height:1.65}
+.guidance-high{border-left-color:#ff7777}
+.guidance-medium{border-left-color:#e8bd67}
+.guidance-low{border-left-color:#a8df69}
+@media(max-width:420px){
+  .risk-scale{gap:5px}
+  .risk-scale span{padding:9px 7px;font-size:9px}
+  .risk-scale b{font-size:11px}
+  .risk-guidance{padding:14px}
+}
