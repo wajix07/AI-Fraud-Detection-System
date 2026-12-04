@@ -204,7 +204,6 @@ A production-grade system would require appropriately licensed and anonymized da
 - Add a transaction history store and analytics view.
 - Add model evaluation reports and explainability plots.
 - Add rate limiting, structured logging, and stronger API security.
-- Add CI checks for backend tests and frontend builds.
 - Add screenshot-based product documentation.
 
 
