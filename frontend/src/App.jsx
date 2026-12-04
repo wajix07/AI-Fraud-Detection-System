@@ -241,6 +241,16 @@ export default function App() {
       <div className="intro-copy"><p className="eyebrow">RISK ANALYSIS WORKSPACE</p><h2>Know the risk.<br/><em>Before it escalates.</em></h2><p className="muted">Submit transaction details to estimate fraud risk using a machine-learning model.</p><div className="intro-actions"><a className="primary-link" href="#analyser">Start analysis <span aria-hidden="true">↗</span></a>{history.length > 0 && <a className="secondary-link" href="#activity">View activity</a>}</div></div>
       <div className={'status status-' + apiStatus} role="status"><i/> API {apiStatus === 'checking' ? 'CHECKING' : apiStatus.toUpperCase()} · DEMO</div>
     </section>
+    <section className="project-overview reveal" aria-label="Project overview">
+      <div className="overview-heading"><p className="eyebrow">BUILT FOR TRANSACTION RISK EXPLORATION</p><h3>A clearer view of suspicious patterns.</h3><p className="muted">WFraudN@X is a portfolio demonstration of an end-to-end machine-learning workflow — from transaction inputs to an interpretable risk estimate.</p></div>
+      <div className="overview-grid">
+        <article className="overview-card"><span className="overview-number">01</span><h4>Submit a scenario</h4><p>Explore transaction amount, timing, distance, frequency and merchant-risk inputs.</p></article>
+        <article className="overview-card"><span className="overview-number">02</span><h4>Review model output</h4><p>See an estimated probability, a risk band and the signals that influenced the result.</p></article>
+        <article className="overview-card"><span className="overview-number">03</span><h4>Understand the context</h4><p>Use the recommended next step as a starting point for manual review — never as an automatic decision.</p></article>
+      </div>
+      <div className="overview-stack"><span>REACT + VITE</span><span>FASTAPI</span><span>SCIKIT-LEARN</span><span>RANDOM FOREST</span></div>
+      <p className="demo-notice"><strong>Demo data only.</strong> This model uses synthetic training data and is not validated for real financial decisions. Do not enter real customer or payment information.</p>
+    </section>
     <section id="analyser" className="panel input-panel reveal delay-one">
       <div className="panel-heading"><div><p className="eyebrow">TRANSACTION INPUT</p><h3>Analyse a transaction</h3></div><span className="step">01 / INPUT</span></div>
       <div className="sample-toolbar">
