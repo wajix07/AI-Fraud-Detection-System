@@ -218,10 +218,10 @@ export default function App() {
     <header className="topbar"><div className="brand-lockup"><div className="brand-mark">W</div><div><p className="eyebrow">AI-POWERED FRAUD DETECTION</p><h1>WFraudN<span>@X</span></h1></div></div>{!isInstalled && (installPrompt || isIOS) && <button type="button" className="install-app" onClick={installApp}>Install App</button>}</header>
     {showInstallHelp && <div className="install-help" role="status">To install on iPhone: open this page in Safari, tap the Share icon, then choose <strong>Add to Home Screen</strong>.</div>}
     <section className="intro reveal">
-      <div><p className="eyebrow">RISK ANALYSIS WORKSPACE</p><h2>Know the risk.<br/><em>Before it escalates.</em></h2><p className="muted">Submit transaction details to estimate fraud risk using a machine-learning model.</p></div>
-      <div className={'status status-' + apiStatus}><i/> API {apiStatus === 'checking' ? 'CHECKING' : apiStatus.toUpperCase()} · DEMO</div>
+      <div className="intro-copy"><p className="eyebrow">RISK ANALYSIS WORKSPACE</p><h2>Know the risk.<br/><em>Before it escalates.</em></h2><p className="muted">Submit transaction details to estimate fraud risk using a machine-learning model.</p><div className="intro-actions"><a className="primary-link" href="#analyser">Start analysis <span aria-hidden="true">↗</span></a>{history.length > 0 && <a className="secondary-link" href="#activity">View activity</a>}</div></div>
+      <div className={'status status-' + apiStatus} role="status"><i/> API {apiStatus === 'checking' ? 'CHECKING' : apiStatus.toUpperCase()} · DEMO</div>
     </section>
-    <section className="panel input-panel reveal delay-one">
+    <section id="analyser" className="panel input-panel reveal delay-one">
       <div className="panel-heading"><div><p className="eyebrow">TRANSACTION INPUT</p><h3>Analyse a transaction</h3></div><span className="step">01 / INPUT</span></div>
       <div className="sample-toolbar">
         <span className="sample-label">QUICK TEST SCENARIOS</span>
@@ -247,7 +247,7 @@ export default function App() {
       <ul>{result.signals.map((signal,index)=><li className="signal-enter" style={{animationDelay: (index*90) + 'ms'}} key={signal}>{signal}</li>)}</ul>
     </section>}
 
-    {history.length > 0 && <section className="analytics panel result-enter">
+    {history.length > 0 && <section id="activity" className="analytics panel result-enter">
       <div className="panel-heading"><div><p className="eyebrow">SAVED OVERVIEW</p><h3>Analysis activity</h3></div><div className="history-actions"><button type="button" className="export-history" onClick={exportHistory}>Export CSV</button><button type="button" className="export-pdf" onClick={exportPdfReport}>Save PDF</button><button type="button" className="clear-history" onClick={() => setHistory([])}>Clear history</button></div></div>
       <div className="stat-grid">
         <div className="stat-card"><span>Analysed</span><strong>{history.length}</strong></div>
